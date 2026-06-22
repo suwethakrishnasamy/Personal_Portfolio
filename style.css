@@ -1,0 +1,564 @@
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root {
+  --bg: #FAF7F2;
+  --bg-soft: #F3EEE6;
+  --ink: #2D2A26;
+  --ink-soft: #6B6358;
+  --coral: #FF6B5B;
+  --coral-dark: #E85A4A;
+  --peach: #FFD4C2;
+  --glass-fill: rgba(255, 255, 255, 0.55);
+  --glass-fill-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px rgba(45, 42, 38, 0.08);
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --panel-count: 4;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body {
+  position: relative;
+}
+
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font-family: inherit; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* =========================================================
+   AMBIENT BACKGROUND BLOBS — signature glass-refraction layer
+   ========================================================= */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.blob-1 {
+  width: 38vw; height: 38vw;
+  background: radial-gradient(circle, var(--coral) 0%, transparent 70%);
+  top: -10%; left: -8%;
+  animation: drift1 22s ease-in-out infinite;
+}
+.blob-2 {
+  width: 30vw; height: 30vw;
+  background: radial-gradient(circle, var(--peach) 0%, transparent 70%);
+  bottom: -12%; right: -5%;
+  animation: drift2 26s ease-in-out infinite;
+}
+.blob-3 {
+  width: 22vw; height: 22vw;
+  background: radial-gradient(circle, #FFB199 0%, transparent 70%);
+  top: 40%; left: 45%;
+  animation: drift3 30s ease-in-out infinite;
+  opacity: 0.35;
+}
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, 8vh) scale(1.15); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-5vw, -6vh) scale(1.1); }
+}
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-8vw, 5vh) scale(0.9); }
+}
+
+/* =========================================================
+   GLASS CARD — reusable frosted surface
+   ========================================================= */
+.glass-card {
+  background: var(--glass-fill);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px clamp(20px, 5vw, 64px);
+  background: var(--glass-fill);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+.brand-dot { color: var(--coral); }
+
+.dots {
+  display: flex;
+  gap: 10px;
+}
+.dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(45, 42, 38, 0.18);
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease, width 0.3s ease;
+}
+.dot.active {
+  background: var(--coral);
+  width: 26px;
+  border-radius: 5px;
+}
+
+.resume-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.resume-btn:hover { background: var(--coral-dark); transform: translateY(-2px); }
+
+/* =========================================================
+   TRACK + PANELS — horizontal slide mechanism
+   ========================================================= */
+.track {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  width: calc(var(--panel-count) * 100vw);
+  display: flex;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.panel {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: 110px clamp(24px, 6vw, 80px) 60px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.panel-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto 0;
+}
+
+/* =========================================================
+   HOME PANEL
+   ========================================================= */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--coral-dark);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-size: 0.5em;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.hero-desc {
+  margin-top: 28px;
+  max-width: 560px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.btn-primary {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(255, 107, 91, 0.35);
+}
+.btn-primary:hover { background: var(--coral-dark); transform: translateY(-2px); }
+.btn-ghost {
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+}
+.btn-ghost:hover { transform: translateY(-2px); background: #fff; }
+
+.hero-stack {
+  margin-top: 56px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.hero-stack span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   SECTION TITLE (shared: About / Projects / Contact)
+   ========================================================= */
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 36px;
+}
+
+/* =========================================================
+   ABOUT PANEL
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+}
+.glass-card.about-text,
+.glass-card.timeline-card {
+  padding: 32px;
+}
+.about-text p {
+  color: var(--ink-soft);
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+.about-text p + p { margin-top: 16px; }
+
+.card-label {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--coral-dark);
+  margin-bottom: 20px;
+}
+
+.timeline { display: flex; flex-direction: column; gap: 20px; }
+.timeline li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 16px;
+  border-left: 2px solid var(--peach);
+}
+.t-year { font-family: var(--font-mono); font-size: 0.75rem; color: var(--coral-dark); }
+.t-role { font-weight: 600; font-size: 0.95rem; }
+.t-desc { font-size: 0.85rem; color: var(--ink-soft); }
+
+.skills-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.skill-pill {
+  padding: 18px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.skill-cat {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.certs-card {
+  padding: 28px 32px;
+  margin-top: 20px;
+}
+.certs-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 32px;
+}
+.certs-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.9rem;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(45, 42, 38, 0.12);
+}
+.cert-name { font-weight: 600; }
+.cert-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   PROJECTS PANEL
+   ========================================================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.project-card {
+  padding: 28px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  background: var(--glass-fill-strong);
+  box-shadow: 0 16px 40px rgba(45, 42, 38, 0.12);
+}
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--coral-dark);
+  background: rgba(255, 107, 91, 0.1);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.project-link {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.project-link:hover { color: var(--coral-dark); transform: translate(2px, -2px); }
+.project-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.project-card p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.project-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+.project-stack span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   CONTACT PANEL
+   ========================================================= */
+.contact-desc {
+  max-width: 480px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  margin-bottom: 36px;
+}
+.contact-form {
+  padding: 32px;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.form-row { display: flex; flex-direction: column; gap: 6px; }
+.form-row label {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.form-row input,
+.form-row textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(45, 42, 38, 0.15);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  resize: vertical;
+  transition: border 0.2s ease, background 0.2s ease;
+}
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--coral);
+  background: #fff;
+}
+.form-submit { align-self: flex-start; margin-top: 4px; }
+.form-status {
+  font-size: 0.85rem;
+  color: var(--coral-dark);
+  min-height: 1.2em;
+}
+
+.contact-links {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.contact-links a {
+  margin-right: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.contact-links a:hover { border-color: var(--coral); color: var(--coral-dark); }
+
+/* =========================================================
+   SIDE ARROW NAVIGATION — the requested control
+   ========================================================= */
+.arrow-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: background 0.25s ease, transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+}
+.arrow-nav svg { width: 22px; height: 22px; }
+.arrow-nav:hover:not(:disabled) {
+  background: var(--coral);
+  color: #fff;
+  transform: translateY(-50%) scale(1.08);
+}
+.arrow-nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.arrow-prev { left: clamp(14px, 3vw, 36px); }
+.arrow-next { right: clamp(14px, 3vw, 36px); }
+
+/* =========================================================
+   PANEL LABEL (bottom-left current section name)
+   ========================================================= */
+.panel-label {
+  position: fixed;
+  bottom: 28px;
+  left: clamp(20px, 5vw, 64px);
+  z-index: 50;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+.panel-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  margin-right: 8px;
+}
+
+/* =========================================================
+   RESPONSIVE — tablet & mobile
+   ========================================================= */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .skills-row { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid { grid-template-columns: 1fr; }
+  .certs-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 16px 18px; }
+  .resume-btn { display: none; }
+  .panel { padding: 90px 20px 90px; }
+  .arrow-nav { width: 44px; height: 44px; }
+  .arrow-prev { left: 10px; }
+  .arrow-next { right: 10px; }
+  .hero-stack { margin-top: 36px; }
+  .panel-label { bottom: 16px; font-size: 0.72rem; }
+}

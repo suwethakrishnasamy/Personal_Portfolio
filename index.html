@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suwetha K — IT Student & Web Developer</title>
+  <meta name="description" content="Portfolio of Suwetha K, IT student and web developer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background blobs (signature glass-refraction element) -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <!-- Top glass nav: brand + dot progress indicator -->
+  <header class="topbar">
+    <div class="brand">SK<span class="brand-dot">.</span></div>
+    <nav class="dots" aria-label="Section navigation">
+      <button class="dot active" data-index="0" aria-label="Go to Home"></button>
+      <button class="dot" data-index="1" aria-label="Go to About"></button>
+      <button class="dot" data-index="2" aria-label="Go to Projects"></button>
+      <button class="dot" data-index="3" aria-label="Go to Contact"></button>
+    </nav>
+    <a class="resume-btn" href="#" download>Resume ↓</a>
+  </header>
+
+  <!-- Track that holds all panels, translated horizontally by JS -->
+  <main class="track" id="track">
+
+    <!-- PANEL 0 — HOME -->
+    <section class="panel" id="panel-home" aria-label="Home">
+      <div class="panel-inner home-inner">
+        <p class="eyebrow">IT Student · Web Developer</p>
+        <h1 class="hero-title">
+          Suwetha K<br />
+          <span class="hero-sub">builds clean, responsive web apps.</span>
+        </h1>
+        <p class="hero-desc">
+          I'm a B.Sc Information Technology student with a strong foundation in
+          Java, web development, and problem-solving. I enjoy turning ideas into
+          working, responsive interfaces and I'm always looking to pick up new
+          tools and sharpen my fundamentals.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-goto="2">View Projects</button>
+          <button class="btn btn-ghost" data-goto="3">Get in Touch</button>
+        </div>
+        <div class="hero-stack">
+          <span>HTML</span><span>CSS</span><span>Java</span><span>JavaScript</span><span>Git/GitHub</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 1 — ABOUT -->
+    <section class="panel" id="panel-about" aria-label="About">
+      <div class="panel-inner about-inner">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title">Where I've been</h2>
+
+        <div class="about-grid">
+          <div class="glass-card about-text">
+            <p>
+              Motivated IT student with a strong foundation in Java, web
+              development, and problem-solving. Experienced in building
+              responsive web applications and exploring data analytics.
+              Passionate about developing scalable solutions and continuously
+              improving my technical skills.
+            </p>
+            <p>
+              I completed a one-month online internship at NoviTech in Data
+              Analytics, where I gained hands-on experience in Excel-based
+              data analysis, data handling, and reporting — alongside my core
+              focus on web development.
+            </p>
+          </div>
+
+          <div class="glass-card timeline-card">
+            <h3 class="card-label">Education</h3>
+            <ul class="timeline">
+              <li>
+                <span class="t-year">2024 — Present</span>
+                <span class="t-role">B.Sc Information Technology, KPR College of Arts Science and Research</span>
+                <span class="t-desc">Coimbatore, Tamil Nadu · CGPA 8.1</span>
+              </li>
+              <li>
+                <span class="t-year">2023 — 2024</span>
+                <span class="t-role">HSC, Infant Jesus Matriculation Higher Secondary School</span>
+                <span class="t-desc">Tiruppur, Tamil Nadu · 89%</span>
+              </li>
+              <li>
+                <span class="t-year">2021 — 2022</span>
+                <span class="t-role">SSLC, Infant Jesus Matriculation Higher Secondary School</span>
+                <span class="t-desc">Tiruppur, Tamil Nadu · 93.6%</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="skills-row">
+          <div class="glass-card skill-pill"><span class="skill-cat">Hard Skills</span>HTML · CSS · Java · JavaScript</div>
+          <div class="glass-card skill-pill"><span class="skill-cat">Tools</span>GitHub · VS Code</div>
+          <div class="glass-card skill-pill"><span class="skill-cat">Core Concepts</span>OOP · Data Structures</div>
+          <div class="glass-card skill-pill"><span class="skill-cat">Soft Skills</span>Adaptability · Communication · Time Management · Problem Solving</div>
+        </div>
+
+        <div class="glass-card certs-card">
+          <h3 class="card-label">Certificates</h3>
+          <ul class="certs-list">
+            <li><span class="cert-name">Responsive Web Design</span><span class="cert-issuer">FreeCodeCamp</span></li>
+            <li><span class="cert-name">Full Stack Development</span><span class="cert-issuer">Rampex Technology</span></li>
+            <li><span class="cert-name">Data Analytics</span><span class="cert-issuer">NoviTech</span></li>
+            <li><span class="cert-name">Java Certification</span><span class="cert-issuer">HackerRank</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2 — PROJECTS -->
+    <section class="panel" id="panel-projects" aria-label="Projects">
+      <div class="panel-inner projects-inner">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Things I've built</h2>
+
+        <div class="projects-grid">
+          <article class="glass-card project-card">
+            <div class="project-top">
+              <span class="project-tag">Web Development</span>
+              <a href="https://github.com/suwethakrishnasamy" target="_blank" rel="noopener" class="project-link" aria-label="Open GitHub">↗</a>
+            </div>
+            <h3>ShopSphere</h3>
+            <p>A responsive online clothing store with Add to Cart and Buy Now
+              features, using HTML, CSS, and JavaScript for dynamic
+              functionality and a smooth user experience.</p>
+            <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-top">
+              <span class="project-tag">Web Development</span>
+              <a href="https://github.com/suwethakrishnasamy" target="_blank" rel="noopener" class="project-link" aria-label="Open GitHub">↗</a>
+            </div>
+            <h3>Personal Portfolio Website</h3>
+            <p>Designed and developed a responsive portfolio website to
+              showcase projects, skills, and contact information — the very
+              site you're looking at now.</p>
+            <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-top">
+              <span class="project-tag">Web Development</span>
+              <a href="https://github.com/suwethakrishnasamy" target="_blank" rel="noopener" class="project-link" aria-label="Open GitHub">↗</a>
+            </div>
+            <h3>Landing Page Project</h3>
+            <p>A modern and visually appealing landing page with a structured
+              layout, smooth navigation, and responsive design principles.</p>
+            <div class="project-stack"><span>HTML</span><span>CSS</span></div>
+          </article>
+
+          <article class="glass-card project-card">
+            <div class="project-top">
+              <span class="project-tag">Java</span>
+              <a href="https://github.com/suwethakrishnasamy" target="_blank" rel="noopener" class="project-link" aria-label="Open GitHub">↗</a>
+            </div>
+            <h3>Snake and Ladders Game</h3>
+            <p>A console-based game implementing object-oriented programming
+              concepts such as classes, loops, and random number generation.</p>
+            <div class="project-stack"><span>Java</span><span>OOP</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3 — CONTACT -->
+    <section class="panel" id="panel-contact" aria-label="Contact">
+      <div class="panel-inner contact-inner">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Let's work together</h2>
+        <p class="contact-desc">
+          Open to internships and entry-level opportunities. The fastest way
+          to reach me is email — I usually reply within a day.
+        </p>
+
+        <form class="glass-card contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="What are you building?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+
+        <div class="contact-links">
+          <a href="mailto:suwethak30@gmail.com">suwethak30@gmail.com</a>
+          <a href="tel:9597247923">9597247923</a>
+          <a href="https://github.com/suwethakrishnasamy" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/suwetha-k-13a3a8344" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/suwetha_k/" target="_blank" rel="noopener">LeetCode ↗</a>
+          <a href="https://www.hackerrank.com/profile/suwetha" target="_blank" rel="noopener">HackerRank ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Side arrow navigation (the requested click-to-advance control) -->
+  <button class="arrow-nav arrow-prev" id="arrow-prev" aria-label="Previous section">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="arrow-nav arrow-next" id="arrow-next" aria-label="Next section">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Bottom labels, mirrors the dot nav with text for clarity -->
+  <div class="panel-label" id="panel-label">Home</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
